@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>KSDWEB — Modern websites, custom software &amp; smart in-store tools</title>
+  <meta name="description" content="Fast, responsive websites, Shopify stores, custom software, SEO, NFC counter stands and Apple Wallet loyalty cards for local shops and newly opened stores." />
+  <meta name="theme-color" content="#050507" />
+  <script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+
+  <!-- ============================================================
+       FONTS — Inter (UI/body) + Plus Jakarta Sans (display)
+       ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- ============================================================
+       TAILWIND (Play CDN) — used for small layout utilities only.
+       All critical layout lives in the <style> block below, so the
+       page still holds together if the CDN is slow or blocked.
+       For a production build you can compile Tailwind instead.
+       ============================================================ -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.tailwind && (tailwind.config = {
+      theme: {
+        extend: {
+          colors: { obsidian: '#050507', paper: '#F5F5F7', accent: '#2997FF' },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'] }
+        }
+      }
+    });
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ==============================================================
+       SVG SPRITE — reusable icons (stroke = currentColor)
+       ============================================================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.2 4.2L19 7"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></g></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></g></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"/></g></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5-7.5-9.5V6L12 3z"/><path d="M9 12l2.2 2.2L15.5 10"/></g></symbol>
+      <symbol id="i-nfc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 8.5a5 5 0 0 1 0 7"/><path d="M10.5 6a8.5 8.5 0 0 1 0 12"/><path d="M14 3.5a12 12 0 0 1 0 17"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/></g></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M15.5 14.5h2.5" stroke-linecap="round"/></g></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5.5h14v13H5z"/><path d="M8.5 9h7M8.5 12h7M8.5 15h4"/></g></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9-4.4-4.1 6-.7z"/></symbol>
+      <symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/></g></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5H4.5z"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ==============================================================
+       1. STICKY GLASS NAVBAR
+       ============================================================== -->
+  <header class="nav" id="nav">
+    <div class="nav__bar"></div>
+    <div class="container nav__inner">
+      <a class="brand" href="#top" aria-label="KSDWEB home">
+        <span class="brand__mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 17.5L12 4l8 13.5h-4.2L12 11l-3.8 6.5z"/></svg></span>
+        KSDWEB
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link" href="#services">Services</a>
+        <a class="nav__link" href="#starter">Starter Pack</a>
+        <a class="nav__link" href="#addons">Smart Add-Ons</a>
+        <a class="nav__link" href="#before-after">Before &amp; After</a>
+        <a class="nav__link" href="#pricing">Pricing</a>
+      </nav>
+      <div class="nav__actions">
+        <div class="lang-switch" role="group" aria-label="Language / Lingua" data-no-i18n>
+          <button type="button" class="lang-switch__btn" data-lang-btn="en" aria-pressed="true" title="English">EN</button>
+          <button type="button" class="lang-switch__btn" data-lang-btn="it" aria-pressed="false" title="Italiano">IT</button>
+        </div>
+        <a class="btn btn--accent nav__cta" href="#contact">Get a Free Preview</a>
+        <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile slide-down glass drawer -->
+    <div class="drawer" id="mobileMenu" inert>
+      <nav aria-label="Mobile">
+        <a class="drawer__link" style="--i:0" href="#services">Services <svg><use href="#i-arrow"/></svg></a>
+        <a class="drawer__link" style="--i:1" href="#starter">Starter Pack <svg><use href="#i-arrow"/></svg></a>
+        <a class="drawer__link" style="--i:2" href="#addons">Smart Add-Ons <svg><use href="#i-arrow"/></svg></a>
+        <a class="drawer__link" style="--i:3" href="#before-after">Before &amp; After <svg><use href="#i-arrow"/></svg></a>
+        <a class="drawer__link" style="--i:4" href="#pricing">Pricing <svg><use href="#i-arrow"/></svg></a>
+      </nav>
+      <a class="btn btn--accent btn--lg btn--block" href="#contact">Get a Free Preview</a>
+    </div>
+  </header>
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+  <main id="main">
+
+    <!-- ============================================================
+         2. HERO — headline scale + 3D device reveal (scroll scrub)
+         ============================================================ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="container hero__copy" data-hero-copy>
+        <span class="eyebrow" data-hero-item>Web · Software · In-store</span>
+        <h1 class="display h-hero hero__title" id="hero-title" data-hero-item>
+          Modern websites, custom software <span class="grad">&amp; smart in-store tools.</span>
+        </h1>
+        <p class="lead hero__sub" data-hero-item>
+          Whether you're upgrading an outdated shop website or opening a brand-new store, we build fast, responsive websites, custom software, NFC counter stands, and Apple Wallet loyalty cards that bring customers back.
+        </p>
+        <div class="hero__ctas" data-hero-item>
+          <a class="btn btn--ghost btn--lg" href="#services">Explore Services</a>
+          <a class="btn btn--accent btn--lg" href="#contact">Get a Free Homepage Preview <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+
+      <div class="hero__stage" data-hero-stage>
+        <div class="devices" data-devices aria-label="Preview of a modern storefront website and booking app" role="img">
+
+          <!-- Laptop: modern storefront -->
+          <div class="laptop">
+            <div class="laptop__lid">
+              <div class="laptop__display">
+                <div class="sf" aria-hidden="true">
+                  <div class="sf__bar"><i></i><i></i><i></i><div class="sf__url">oakandember.coffee</div></div>
+                  <div class="sf__nav">
+                    <div class="sf__logo"><b></b>Oak &amp; Ember</div>
+                    <div class="sf__links"><span>Menu</span><span>Shop</span><span>Visit</span><span>Rewards</span></div>
+                    <div class="sf__pill">Order ahead</div>
+                  </div>
+                  <div class="sf__hero">
+                    <div>
+                      <span class="sf__tag">Open now · until 7pm</span>
+                      <p class="sf__h">Small-batch coffee, roasted down the street.</p>
+                      <p class="sf__p">Order ahead, book a table, and earn a free drink every 10 visits with your Wallet card.</p>
+                      <div class="sf__btns"><span class="sf__btn">Order ahead</span><span class="sf__btn sf__btn--alt">Book a table</span></div>
+                    </div>
+                    <div class="sf__art">
+                      <svg viewBox="0 0 120 120" aria-hidden="true">
+                        <ellipse cx="60" cy="100" rx="44" ry="8" fill="rgba(0,0,0,.18)"/>
+                        <path d="M22 46h66v22c0 18-14 32-33 32S22 86 22 68z" fill="#fff"/>
+                        <path d="M88 52h6a11 11 0 0 1 0 22h-8" fill="none" stroke="#fff" stroke-width="7"/>
+                        <ellipse cx="55" cy="46" rx="33" ry="7" fill="#6b3a1f"/>
+                        <path d="M50 40c-6-8 6-12 0-22M62 38c-6-8 6-12 0-22" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linecap="round"/>
+                      </svg>
+                      <div class="sf__rating"><span>★★★★★</span>4.9 · 312 reviews</div>
+                    </div>
+                  </div>
+                  <div class="sf__products">
+                    <div class="sf__card"><div class="sf__thumb" style="background:linear-gradient(135deg,#7c2d12,#f59e0b)"></div><div class="sf__name">House Espresso</div><div class="sf__price">$16 <b>Add</b></div></div>
+                    <div class="sf__card"><div class="sf__thumb" style="background:linear-gradient(135deg,#365314,#a3e635)"></div><div class="sf__name">Matcha Kit</div><div class="sf__price">$28 <b>Add</b></div></div>
+                    <div class="sf__card"><div class="sf__thumb" style="background:linear-gradient(135deg,#1e3a8a,#60a5fa)"></div><div class="sf__name">Cold Brew 6-pack</div><div class="sf__price">$22 <b>Add</b></div></div>
+                    <div class="sf__card"><div class="sf__thumb" style="background:linear-gradient(135deg,#581c87,#e879f9)"></div><div class="sf__name">Gift Card</div><div class="sf__price">$25+ <b>Add</b></div></div>
+                  </div>
+                </div>
+                <div class="dim" data-dim></div>
+              </div>
+            </div>
+            <div class="laptop__base"></div>
+          </div>
+
+          <!-- Phone: booking + loyalty -->
+          <div class="phone" aria-hidden="true">
+            <span class="phone__btn phone__btn--action"></span>
+            <span class="phone__btn phone__btn--volup"></span>
+            <span class="phone__btn phone__btn--voldn"></span>
+            <span class="phone__btn phone__btn--power"></span>
+            <div class="phone__screen">
+              <div class="phone__island"></div>
+              <div class="phone__status">
+                <span>9:41</span>
+                <span>
+                  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 16 12"><path d="M8 11.5l2.3-2.6a3.4 3.4 0 0 0-4.6 0zM3.3 6.6a6.7 6.7 0 0 1 9.4 0l1.6-1.8a9.2 9.2 0 0 0-12.6 0zM.4 3.4a11 11 0 0 1 15.2 0L16 3A11.8 11.8 0 0 0 0 3z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><rect x="24.6" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg>
+                </span>
+              </div>
+              <div class="bk">
+                <div class="bk__eyebrow">Oak &amp; Ember</div>
+                <div class="bk__title">Book a table</div>
+                <div class="bk__days">
+                  <div class="bk__day">Mon<b>13</b></div>
+                  <div class="bk__day is-on">Tue<b>14</b></div>
+                  <div class="bk__day">Wed<b>15</b></div>
+                  <div class="bk__day">Thu<b>16</b></div>
+                </div>
+                <div class="bk__slots">
+                  <div class="bk__slot is-off">9:00</div><div class="bk__slot">9:30</div><div class="bk__slot is-on">10:30</div>
+                  <div class="bk__slot">11:00</div><div class="bk__slot is-off">12:15</div><div class="bk__slot">1:00</div>
+                </div>
+                <div class="bk__party"><span>Party size</span><span class="bk__stepper"><i>−</i><b>2</b><i>+</i></span></div>
+                <div class="bk__loyal">
+                  <small>Rewards card</small>
+                  <strong>7 of 10 stamps</strong>
+                  <div class="bk__dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <div class="bk__cta">Confirm · Tue 10:30</div>
+              <div class="phone__home"></div>
+              <div class="dim" data-dim></div>
+            </div>
+          </div>
+
+          <!-- Floating glass badges (desktop) -->
+          <div class="float-badge float-badge--l" aria-hidden="true">
+            <span class="fb-ico"><svg class="icon" style="width:18px;height:18px"><use href="#i-bolt"/></svg></span>
+            <div><strong>98 performance</strong><span>Core Web Vitals passed</span></div>
+          </div>
+          <div class="float-badge float-badge--r" aria-hidden="true">
+            <span class="fb-ico"><svg class="icon" style="width:18px;height:18px"><use href="#i-calendar"/></svg></span>
+            <div><strong>New booking</strong><span>Tue 10:30 · table for 2</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. FEATURED SPOTLIGHT — NEW STORE STARTER PACK
+         ============================================================ -->
+    <section class="section section--light" id="starter" aria-labelledby="starter-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Featured · For newly opened stores</span>
+          <h2 class="display h-section" id="starter-title">New Store Starter Pack.</h2>
+          <p class="lead">One bundle, one team. Everything a brand-new store needs to get online, get found on Google and start taking customers — in days, not months.</p>
+        </div>
+
+        <article class="spot" data-spot>
+          <div>
+            <span class="badge"><span class="badge__dot"></span>Best for New Stores</span>
+            <h3 class="display h-card" style="margin-top:1.1rem">Open your doors online &amp; in-store — on day one.</h3>
+            <p class="lead" style="font-size:1.02rem;margin-top:.9rem">An all-in-one launch bundle that connects your website, bookings, loyalty and Google presence into a single, polished system.</p>
+
+            <div class="bundle" role="list">
+              <div class="bundle__item" role="listitem">
+                <span class="bundle__ico"><svg class="icon"><use href="#i-cart"/></svg></span>
+                <div class="bundle__txt"><strong>Custom Responsive Website or Shopify Store</strong><span>Mobile-first design, menus, products and payments</span></div>
+                <span class="tag tag--inc">Included</span>
+              </div>
+              <div class="bundle__item" role="listitem">
+                <span class="bundle__ico"><svg class="icon"><use href="#i-calendar"/></svg></span>
+                <div class="bundle__txt"><strong>Booking / Loyalty Software</strong><span>Appointments, reservations and repeat-visit rewards</span></div>
+                <span class="tag tag--inc">Included</span>
+              </div>
+              <div class="bundle__item" role="listitem">
+                <span class="bundle__ico"><svg class="icon"><use href="#i-pin"/></svg></span>
+                <div class="bundle__txt"><strong>Google Local SEO Setup</strong><span>Business Profile, Maps listing, local keywords &amp; schema</span></div>
+                <span class="tag tag--inc">Included</span>
+              </div>
+              <div class="bundle__item" role="listitem">
+                <span class="bundle__ico"><svg class="icon"><use href="#i-nfc"/></svg></span>
+                <div class="bundle__txt"><strong>Smart NFC Counter Stand</strong><span>Tap-to-review, book, view menu or collect a stamp</span></div>
+                <span class="tag tag--opt">Optional</span>
+              </div>
+              <div class="bundle__item" role="listitem">
+                <span class="bundle__ico"><svg class="icon"><use href="#i-wallet"/></svg></span>
+                <div class="bundle__txt"><strong>Apple Wallet Loyalty Pass</strong><span>Branded digital stamp card with push offers</span></div>
+                <span class="tag tag--opt">Optional</span>
+              </div>
+            </div>
+
+            <div class="spot__ctas">
+              <a class="btn btn--white btn--lg" href="#contact" data-prefill-stage="new" data-prefill-services="website,software,seo">Launch my store <svg><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--ghost btn--lg" href="#pricing">See what's included</a>
+            </div>
+          </div>
+
+          <!-- Launch timeline -->
+          <aside class="timeline" aria-label="Typical launch timeline">
+            <div class="timeline__head"><strong>Your launch week</strong><span class="muted" style="font-size:.82rem">Typical timeline</span></div>
+            <ol class="timeline__list">
+              <span class="timeline__fill" data-timeline-fill aria-hidden="true"></span>
+              <li class="timeline__item"><span class="timeline__dot"></span><div><small>Day 1</small><strong>Free concept preview</strong><span>See your homepage before you commit.</span></div></li>
+              <li class="timeline__item"><span class="timeline__dot"></span><div><small>Day 2–4</small><strong>Website &amp; booking built</strong><span>Store, menu, products and booking go live.</span></div></li>
+              <li class="timeline__item"><span class="timeline__dot"></span><div><small>Day 5</small><strong>Google profile &amp; SEO</strong><span>Maps, reviews and local search configured.</span></div></li>
+              <li class="timeline__item"><span class="timeline__dot"></span><div><small>Launch</small><strong>First customers tap in</strong><span>NFC stand on the counter, passes in wallets.</span></div></li>
+            </ol>
+            <div class="timeline__foot"><b>Days, not months.</b> Online and taking customers fast.</div>
+          </aside>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. SERVICES — 4-pillar interactive bento grid
+         ============================================================ -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <span class="eyebrow">Services</span>
+          <h2 class="display h-section" id="services-title">Four core services. <span class="grad">One studio.</span></h2>
+          <p class="lead">From your first website to the custom software that runs your day — designed, built and cared for by the same team.</p>
+        </div>
+
+        <div class="bento">
+          <!-- 01. WEB DEVELOPMENT (tabbed) -->
+          <article class="card b-1" data-reveal data-spotlight>
+            <div class="card__top">
+              <span class="card__icon"><svg class="icon"><use href="#i-code"/></svg></span>
+              <span class="card__num">01</span>
+            </div>
+            <h3 class="card__title">Web Development</h3>
+            <div class="seg" role="tablist" aria-label="Web development services" data-tabs>
+              <button class="seg__btn" role="tab" id="wd-tab-1" aria-controls="wd-p-1" aria-selected="true">Business &amp; Brand</button>
+              <button class="seg__btn" role="tab" id="wd-tab-2" aria-controls="wd-p-2" aria-selected="false" tabindex="-1">Shopify</button>
+              <button class="seg__btn" role="tab" id="wd-tab-3" aria-controls="wd-p-3" aria-selected="false" tabindex="-1">Custom Plugins</button>
+              <button class="seg__btn" role="tab" id="wd-tab-4" aria-controls="wd-p-4" aria-selected="false" tabindex="-1">Custom Web Apps</button>
+            </div>
+
+            <div class="wd-panel" role="tabpanel" id="wd-p-1" aria-labelledby="wd-tab-1">
+              <div>
+                <h4>Business &amp; Brand Websites</h4>
+                <p class="card__text">Modern, responsive company websites, landing pages, blogs, and portfolio websites tailored to your business goals.</p>
+                <ul><li><svg><use href="#i-check"/></svg>Mobile-first, lightning-fast pages</li><li><svg><use href="#i-check"/></svg>Click-to-call, maps &amp; contact flows</li><li><svg><use href="#i-check"/></svg>Easy-to-edit content &amp; blog</li></ul>
+              </div>
+              <div class="mini" aria-hidden="true"><div class="mini__bar"><i></i><i></i><i></i></div>
+                <div class="mini__body" style="grid-template-rows:auto 1fr auto">
+                  <div style="display:flex;justify-content:space-between;align-items:center"><div class="sk sk--line" style="width:22%"></div><div style="display:flex;gap:2cqw"><div class="sk sk--line" style="width:8cqw"></div><div class="sk sk--line" style="width:8cqw"></div><div class="sk sk--line" style="width:8cqw"></div></div></div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4cqw;align-items:center"><div style="display:grid;gap:2cqw"><div class="sk sk--line" style="height:4cqw;width:90%;background:rgba(255,255,255,.22)"></div><div class="sk sk--line" style="height:4cqw;width:70%;background:rgba(255,255,255,.22)"></div><div class="sk sk--line" style="width:85%"></div><span class="mini-btn" style="width:max-content">Get in touch</span></div><div class="sk sk--accent" style="height:100%;min-height:18cqw"></div></div>
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw"><div class="sk" style="height:9cqw"></div><div class="sk" style="height:9cqw"></div><div class="sk" style="height:9cqw"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="wd-panel" role="tabpanel" id="wd-p-2" aria-labelledby="wd-tab-2" hidden>
+              <div>
+                <h4>Shopify Websites</h4>
+                <p class="card__text">Full e-commerce stores with product management, secure payments, shipping setup, and conversion-focused design.</p>
+                <ul><li><svg><use href="#i-check"/></svg>Product catalog &amp; inventory setup</li><li><svg><use href="#i-check"/></svg>Secure checkout &amp; express payments</li><li><svg><use href="#i-check"/></svg>Shipping, pickup &amp; tax rules</li></ul>
+              </div>
+              <div class="mini" aria-hidden="true"><div class="mini__bar"><i></i><i></i><i></i></div>
+                <div class="mini__body" style="grid-template-columns:repeat(3,1fr);grid-template-rows:1fr auto">
+                  <div style="display:grid;gap:1.5cqw"><div class="sk" style="background:linear-gradient(135deg,#7c2d12,#f59e0b);min-height:16cqw"></div><span class="mini-label">Serum</span><span class="mini-price">$38</span></div>
+                  <div style="display:grid;gap:1.5cqw"><div class="sk" style="background:linear-gradient(135deg,#1e3a8a,#60a5fa);min-height:16cqw"></div><span class="mini-label">Cleanser</span><span class="mini-price">$24</span></div>
+                  <div style="display:grid;gap:1.5cqw"><div class="sk" style="background:linear-gradient(135deg,#581c87,#e879f9);min-height:16cqw"></div><span class="mini-label">Gift set</span><span class="mini-price">$64</span></div>
+                  <div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:2cqw 3cqw;border-radius:2cqw;background:rgba(255,255,255,.06)"><span class="mini-label">Cart · 2 items · $62</span><span class="mini-btn">Checkout</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="wd-panel" role="tabpanel" id="wd-p-3" aria-labelledby="wd-tab-3" hidden>
+              <div>
+                <h4>Custom Plugin Development</h4>
+                <p class="card__text">Custom WordPress plugins and tailored features built for your specific business workflows.</p>
+                <ul><li><svg><use href="#i-check"/></svg>Booking, quote &amp; order widgets</li><li><svg><use href="#i-check"/></svg>Integrations with your existing tools</li><li><svg><use href="#i-check"/></svg>Clean, update-safe code</li></ul>
+              </div>
+              <div class="mini" aria-hidden="true"><div class="mini__bar"><i></i><i></i><i></i></div>
+                <div class="mini__body" style="grid-template-columns:22% 1fr">
+                  <div style="display:grid;gap:2cqw;align-content:start;padding:2cqw;border-radius:2cqw;background:rgba(255,255,255,.04)"><div class="sk sk--line"></div><div class="sk sk--line"></div><div class="sk sk--line" style="background:rgba(41,151,255,.6)"></div><div class="sk sk--line"></div><div class="sk sk--line"></div></div>
+                  <div style="display:grid;gap:2.5cqw;align-content:start">
+                    <span class="mini-label" style="font-size:3.6cqw">Studio Booking Plugin</span>
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:2.5cqw;border-radius:2cqw;background:rgba(255,255,255,.05)"><span class="mini-price">Online booking widget</span><span class="toggle on"></span></div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:2.5cqw;border-radius:2cqw;background:rgba(255,255,255,.05)"><span class="mini-price">SMS reminders</span><span class="toggle on"></span></div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:2.5cqw;border-radius:2cqw;background:rgba(255,255,255,.05)"><span class="mini-price">Deposit payments</span><span class="toggle"></span></div>
+                    <span class="mini-btn" style="width:max-content">Save settings</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="wd-panel" role="tabpanel" id="wd-p-4" aria-labelledby="wd-tab-4" hidden>
+              <div>
+                <h4>Custom Website Development</h4>
+                <p class="card__text">Fully custom-coded web applications when standard WordPress or Shopify templates aren't enough.</p>
+                <ul><li><svg><use href="#i-check"/></svg>Bespoke front-end &amp; back-end</li><li><svg><use href="#i-check"/></svg>Accounts, portals &amp; dashboards</li><li><svg><use href="#i-check"/></svg>Scales as your business grows</li></ul>
+              </div>
+              <div class="mini" aria-hidden="true"><div class="mini__bar"><i></i><i></i><i></i></div>
+                <div class="mini__body" style="grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr">
+                  <div style="grid-column:1/-1;display:flex;gap:2cqw"><div class="sk" style="flex:1;height:10cqw;background:rgba(41,151,255,.25)"></div><div class="sk" style="flex:1;height:10cqw"></div><div class="sk" style="flex:1;height:10cqw"></div></div>
+                  <svg viewBox="0 0 100 50" preserveAspectRatio="none" style="width:100%;height:100%;border-radius:2cqw;background:rgba(255,255,255,.04)"><path d="M0 40 L15 34 L30 36 L45 22 L60 26 L75 12 L100 8" fill="none" stroke="#2997FF" stroke-width="1.5"/><path d="M0 40 L15 34 L30 36 L45 22 L60 26 L75 12 L100 8 L100 50 L0 50Z" fill="rgba(41,151,255,.15)"/></svg>
+                  <div style="display:grid;gap:2cqw;align-content:start"><div class="sk sk--line"></div><div class="sk sk--line" style="width:80%"></div><div class="sk sk--line" style="width:90%"></div><div class="sk sk--line" style="width:60%"></div><span class="mini-btn" style="width:max-content">Deploy</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02. CUSTOM SOFTWARE -->
+          <article class="card b-2" data-reveal data-delay=".08" data-spotlight>
+            <div class="card__top">
+              <span class="card__icon"><svg class="icon"><use href="#i-grid"/></svg></span>
+              <span class="card__num">02</span>
+            </div>
+            <h3 class="card__title">Custom Software Solutions</h3>
+            <p class="card__text">Bespoke business software engineered around your exact operational workflows.</p>
+            <div class="chips">
+              <span class="chip">Management systems</span><span class="chip">Booking systems</span><span class="chip">CRM platforms</span><span class="chip">Customer portals</span><span class="chip">Analytics dashboards</span><span class="chip">Loyalty systems</span><span class="chip">Custom business apps</span>
+            </div>
+            <div class="card__visual" aria-hidden="true">
+              <div class="kpis">
+                <div class="kpi"><small>Bookings</small><b>128</b><em>+12%</em></div>
+                <div class="kpi"><small>Returning</small><b>64%</b><em>+8%</em></div>
+              </div>
+              <div class="bars" data-bars>
+                <i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:78%"></i><i style="height:58%"></i><i style="height:90%"></i><i style="height:72%"></i>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03. SEO -->
+          <article class="card b-3" data-reveal data-spotlight>
+            <div class="card__top">
+              <span class="card__icon"><svg class="icon"><use href="#i-search"/></svg></span>
+              <span class="card__num">03</span>
+            </div>
+            <h3 class="card__title">SEO (Search Engine Optimization)</h3>
+            <p class="card__text">Complete visibility optimization for Google and search engines — covering <strong>on-page SEO, technical SEO, keyword strategy, Core Web Vitals performance tuning, and content optimization</strong> to drive organic traffic.</p>
+            <div class="card__visual" aria-hidden="true">
+              <div class="gauges">
+                <div class="gauge"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle cx="18" cy="18" r="15" fill="none" stroke="#30d158" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="8"/></svg><b>1.2s</b><small>LCP</small></div>
+                <div class="gauge"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle cx="18" cy="18" r="15" fill="none" stroke="#30d158" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="5"/></svg><b>80ms</b><small>INP</small></div>
+                <div class="gauge"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle cx="18" cy="18" r="15" fill="none" stroke="#30d158" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="3"/></svg><b>0.01</b><small>CLS</small></div>
+              </div>
+              <div class="serp">
+                <span class="serp__pos">#1</span>
+                <div class="serp__url">oakandember.coffee › menu</div>
+                <div class="serp__t">Oak &amp; Ember — Best Coffee Near You</div>
+                <div style="color:#4d5156">★★★★★ 4.9 (312) · Open now · Order ahead online</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04. MAINTENANCE -->
+          <article class="card b-4" data-reveal data-delay=".08" data-spotlight>
+            <div class="card__top">
+              <span class="card__icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+              <span class="card__num">04</span>
+            </div>
+            <h3 class="card__title">Website Maintenance &amp; Support</h3>
+            <p class="card__text">Peace-of-mind ongoing care — <strong>regular updates, bug fixes, security checks, content updates, speed improvements, and dedicated technical support</strong>.</p>
+            <ul class="status card__visual" aria-label="Example maintenance activity">
+              <li><span class="status__dot"></span>Core &amp; plugins updated <span>Today</span></li>
+              <li><span class="status__dot"></span>Security scan passed <span>Today</span></li>
+              <li><span class="status__dot status__dot--blue"></span>Holiday hours &amp; menu updated <span>Yesterday</span></li>
+              <li><span class="status__dot"></span>Speed score improved to 98 <span>This week</span></li>
+              <li><span class="status__dot status__dot--blue"></span>Support request resolved <span>This week</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. IN-STORE & SMART LOYALTY ADD-ONS (hardware showcase)
+         ============================================================ -->
+    <section class="section section--black" id="addons" aria-labelledby="addons-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <span class="eyebrow">Smart Add-Ons</span>
+          <h2 class="display h-section" id="addons-title">In-Store &amp; Smart <span class="grad">Loyalty Add-Ons.</span></h2>
+          <p class="lead">Physical-to-digital tools that plug into any website or software package — so the customer at your counter becomes the customer who comes back.</p>
+        </div>
+
+        <div class="addons">
+          <!-- Add-On 01: NFC Counter Stand -->
+          <article class="tile" data-tile="left">
+            <div class="tile__stage">
+              <div class="nfc" id="nfc" aria-hidden="true">
+                <div class="stand">
+                  <div class="stand__halo"></div>
+                  <div class="stand__blob"></div>
+                  <div class="stand__plate">
+                    <div class="stand__logo">O&amp;E</div>
+                    <svg class="stand__nfc"><use href="#i-nfc"/></svg>
+                    <div class="stand__tap">Tap your phone</div>
+                    <div class="stand__sub">Menu · Book · Review<br/>Loyalty stamps</div>
+                  </div>
+                  <div class="stand__base"></div>
+                  <span class="ripple"></span><span class="ripple"></span><span class="ripple"></span>
+                </div>
+                <div class="tap-phone">
+                  <div class="tap-phone__frame">
+                    <div class="tap-phone__screen">
+                      <div class="tap-phone__date">Tuesday 14</div>
+                      <div class="tap-phone__time">9:41</div>
+                      <div class="notif">
+                        <span class="notif__ico"><svg id="nfcIcon"><use href="#i-star"/></svg></span>
+                        <div class="notif__txt"><strong id="nfcTitle">Rate Oak &amp; Ember</strong><span id="nfcSub">★★★★★ on Google — 1 tap</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="nfc__label"><i></i>No app · No camera · Just tap</div>
+              </div>
+            </div>
+            <div class="tile__body">
+              <span class="tile__kicker">Add-On 01</span>
+              <h3 class="card__title">Smart NFC Counter Stand</h3>
+              <p class="card__text">A minimalist matte-black and frosted-acrylic stand for your counter. Customers simply tap their phone at checkout — no app or camera scanning required.</p>
+              <div class="pill-row" role="group" aria-label="Preview what a tap opens">
+                <button class="pill-btn" type="button" data-nfc="menu" aria-pressed="false"><svg><use href="#i-menu"/></svg>Digital menu</button>
+                <button class="pill-btn" type="button" data-nfc="book" aria-pressed="false"><svg><use href="#i-calendar"/></svg>Book next visit</button>
+                <button class="pill-btn" type="button" data-nfc="review" aria-pressed="true"><svg><use href="#i-star"/></svg>5-star review</button>
+                <button class="pill-btn" type="button" data-nfc="stamp" aria-pressed="false"><svg><use href="#i-cup"/></svg>Loyalty stamp</button>
+              </div>
+              <ul class="feature-list">
+                <li><svg><use href="#i-check"/></svg>Instantly open your digital menu, booking page or Google review form.</li>
+                <li><svg><use href="#i-check"/></svg>Claim a loyalty stamp in one tap — synced to your dashboard.</li>
+                <li><svg><use href="#i-check"/></svg>Custom-branded with your logo; reprogram the link anytime.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Add-On 02: Apple Wallet Loyalty Pass -->
+          <article class="tile" data-tile="right">
+            <div class="tile__stage">
+              <div class="lock-toast" id="lockToast" role="status" aria-live="polite">
+                <span class="lock-toast__ico">O&amp;E</span>
+                <div><strong>Oak &amp; Ember</strong><span>Double stamps this Friday — show your pass at the counter.</span></div>
+                <time>now</time>
+              </div>
+              <div class="pass-wrap">
+                <div class="pass" id="pass" aria-label="Example Apple Wallet loyalty pass for Oak and Ember Coffee" role="img">
+                  <div class="pass__shine"></div>
+                  <div class="pass__head">
+                    <div class="pass__brand"><span class="pass__logo">O&amp;E</span>Oak &amp; Ember</div>
+                    <div class="pass__pts"><span class="pass__label">Points</span><span class="pass__value" id="passPoints">70</span></div>
+                  </div>
+                  <div class="pass__strip">
+                    <div class="stamps" id="stamps"></div>
+                    <div class="pass__progress"><span id="stampText">7 of 10 stamps</span><span id="stampReward">3 to go</span></div>
+                  </div>
+                  <div class="pass__fields">
+                    <div><span class="pass__label">Member</span><span class="pass__value">Alex Rivera</span></div>
+                    <div><span class="pass__label">Tier</span><span class="pass__value">Gold</span></div>
+                  </div>
+                  <div class="pass__code">
+                    <svg id="qr" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true"></svg>
+                    <small>Tap or scan at counter</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="tile__body">
+              <span class="tile__kicker">Add-On 02</span>
+              <h3 class="card__title">Apple Wallet Loyalty Card</h3>
+              <p class="card__text">Customers save your branded loyalty card directly inside <strong>Apple Wallet</strong> (and Google Wallet) in one tap. It syncs with your custom loyalty dashboard to track visits, reward repeat customers and send lock-screen push notifications for special offers.</p>
+              <div class="wallet-actions">
+                <button class="wallet-badge" type="button" id="addWallet" aria-label="Preview adding the pass to Apple Wallet">
+                  <svg class="wallet-badge__ico" viewBox="0 0 30 24" aria-hidden="true"><rect x="1" y="2" width="28" height="20" rx="4" fill="#1c1c1e" stroke="#555"/><rect x="3" y="4" width="24" height="5" rx="2" fill="#2997FF"/><rect x="3" y="8" width="24" height="5" rx="2" fill="#30d158"/><rect x="3" y="12" width="24" height="5" rx="2" fill="#ff9f0a"/><rect x="1" y="14" width="28" height="8" rx="3" fill="#2c2c2e"/></svg>
+                  <span><small>Add to</small><strong>Apple Wallet</strong></span>
+                </button>
+                <button class="wallet-badge" type="button" id="addGWallet" aria-label="Preview adding the pass to Google Wallet">
+                  <svg class="wallet-badge__ico" viewBox="0 0 30 24" aria-hidden="true"><rect x="2" y="3" width="26" height="18" rx="4" fill="#fff"/><path d="M2 9h26" stroke="#4285F4" stroke-width="3"/><path d="M2 13h26" stroke="#34A853" stroke-width="3"/><path d="M2 17h26" stroke="#FBBC04" stroke-width="3"/></svg>
+                  <span><small>Add to</small><strong>Google Wallet</strong></span>
+                </button>
+                <button class="pill-btn" type="button" id="addStamp"><svg><use href="#i-cup"/></svg>Simulate a visit</button>
+              </div>
+              <ul class="feature-list">
+                <li><svg><use href="#i-check"/></svg>Digital stamps &amp; points update live — no lost paper cards.</li>
+                <li><svg><use href="#i-check"/></svg>Lock-screen push notifications for offers and rewards.</li>
+                <li><svg><use href="#i-check"/></svg>Works with your NFC stand for tap-to-collect stamps.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. INTERACTIVE BEFORE & AFTER SHOWCASE
+         ============================================================ -->
+    <section class="section section--light" id="before-after" aria-labelledby="ba-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <span class="eyebrow">Before &amp; After</span>
+          <h2 class="display h-section" id="ba-title">Drag to see the difference.</h2>
+          <p class="lead">From a cramped, non-mobile 2012 website to a sleek, mobile-first redesign with one-tap calling, menus, booking and Apple Wallet rewards.</p>
+        </div>
+
+        <div class="ba-tabs" role="tablist" aria-label="Before and after examples" data-ba-tabs>
+          <button class="ba-tab" role="tab" aria-selected="true" data-scene="shop" aria-controls="ba">Outdated Local Shop</button>
+          <button class="ba-tab" role="tab" aria-selected="false" data-scene="launch" aria-controls="ba" tabindex="-1">New Store Launch</button>
+          <button class="ba-tab" role="tab" aria-selected="false" data-scene="loyalty" aria-controls="ba" tabindex="-1">Custom Booking &amp; Loyalty</button>
+        </div>
+
+        <div class="ba" id="ba" data-scene="shop" data-reveal>
+          <div class="ba__stage">
+
+            <!-- ===== BEFORE LAYER ===== -->
+            <div class="ba__layer ba__before" aria-hidden="true">
+              <span class="ba__tag ba__tag--before">BEFORE · 2012</span>
+
+              <!-- Before: outdated shop -->
+              <div class="scene scene--shop">
+                <div class="old">
+                  <div class="old__marq">*** GRAND RE-OPENING SALE!!! 10% OFF ALL CAKES *** CALL NOW *** WE ARE ON THE WEB ***</div>
+                  <div class="old__h">~ Tony's Bakery &amp; Caf&eacute; ~</div>
+                  <div class="old__nav"><a>Home</a> | <a>About Us</a> | <a>Our Menu (PDF 4MB)</a> | <a>Directions</a> | <a>Guestbook</a></div>
+                  <div class="old__body">
+                    <div class="old__side"><b>LINKS</b><a>Sign our guestbook!</a><a>Photo gallery</a><a>Email us</a><a>Our hours</a><a>Cool links!!</a><br/>Visitors:<br/><span class="old__counter">000417</span></div>
+                    <div class="old__main">
+                      <div class="old__img">[image not found]<br/>bakery_front.bmp</div>
+                      <h3>Welcome to our website!!!</h3>
+                      <p>Tony's Bakery has been serving the community with fresh breads, cakes and pastries. Please download our menu (PDF) to see todays specials. For orders please call us during business hours. We do not take orders by email.</p>
+                      <p>Phone: (555) 014-2290 &nbsp; Fax: (555) 014-2291</p>
+                      <table class="old__table"><tr><th>TODAYS SPECIALS</th><th>PRICE</th></tr><tr><td>Rye bread (whole)</td><td>$4.50</td></tr><tr><td>Cannoli (please call ahead)</td><td>$2.25</td></tr><tr><td>Birthday cakes - see PDF</td><td>call</td></tr></table>
+                      <p><a style="color:#00e;text-decoration:underline">Click here to download Adobe Reader</a> to view our menu.</p>
+                      <p><i>This site is best viewed in Internet Explorer at 1024x768 resolution.</i></p>
+                    </div>
+                  </div>
+                  <div class="old__foot">&copy; 2012 Tony's Bakery &middot; Last updated: 03/14/2012 &middot; Webmaster</div>
+                </div>
+              </div>
+
+              <!-- Before: new store with no real web presence -->
+              <div class="scene scene--launch">
+                <div class="old old--plain">
+                  <div class="old__uc"></div>
+                  <h2>NOVA SKIN STUDIO</h2>
+                  <p><b>Website under construction!!</b></p>
+                  <p>Our new website is coming soon. For now please find us on social media.</p>
+                  <p>To book an appointment send us a message or email<br/><a>novaskinstudio.bookings@hotmail.com</a></p>
+                  <p style="font-size:calc(var(--u)*1.1);color:#999">Payment: cash only &middot; No online shop yet &middot; Not on Google Maps</p>
+                  <div class="old__uc"></div>
+                </div>
+              </div>
+
+              <!-- Before: paper bookings & punch cards -->
+              <div class="scene scene--loyalty">
+                <div class="old old--paper" style="position:relative">
+                  <h2>Appointment Book — December</h2>
+                  <div class="row">10:00 &nbsp; Maria (haircut) &nbsp; <s>cancelled??</s></div>
+                  <div class="row">10:30 &nbsp; ??? called, didn't leave name</div>
+                  <div class="row">11:00 &nbsp; <s>James</s> &rarr; moved to Thurs?</div>
+                  <div class="row">12:15 &nbsp; double booked — call back!</div>
+                  <div class="row">2:00 &nbsp; walk-in</div>
+                  <div class="punch"><b>LOYALTY CARD</b>Buy 10, get 1 free
+                    <div class="punch__holes"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="sticky">Call to book:<br/>Mon–Fri 9–5 only<br/>Lost your card? Start again :(</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== AFTER LAYER (revealed by the slider) ===== -->
+            <div class="ba__layer ba__after" aria-hidden="true">
+              <div class="ba__after-inner">
+                <span class="ba__tag ba__tag--after">AFTER · TODAY</span>
+
+                <!-- After: modern bakery -->
+                <div class="scene scene--shop">
+                  <div class="neo neo--warm">
+                    <div class="neo__top"><span class="neo__logo"><i></i>Tony's</span><span class="neo__open">Open now · until 7pm</span></div>
+                    <div class="neo__grid">
+                      <div>
+                        <p class="neo__h">Baked fresh at 6am, every day.</p>
+                        <p class="neo__p">Sourdough, pastries &amp; coffee on Main Street. Order ahead or grab a table.</p>
+                        <div class="neo__actions">
+                          <span class="neo__act neo__act--primary"><svg><use href="#i-phone"/></svg>Call</span>
+                          <span class="neo__act"><svg><use href="#i-menu"/></svg>Menu</span>
+                          <span class="neo__act"><svg><use href="#i-calendar"/></svg>Book</span>
+                        </div>
+                        <div class="neo__row">
+                          <span class="neo__chip"><span style="color:#f59e0b">★</span> 4.9 · 312 Google reviews</span>
+                          <span class="neo__chip neo__chip--wallet">Wallet rewards · 7/10</span>
+                        </div>
+                      </div>
+                      <div class="neo__art">
+                        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 62c8-26 28-38 38-38s30 12 38 38c-10 8-24 12-38 12S22 70 12 62z" fill="#fde2b8"/><path d="M30 44c4 10 4 20 2 28M50 36v38M70 44c-4 10-4 20-2 28" stroke="#c2763a" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="84" rx="36" ry="5" fill="rgba(0,0,0,.15)"/></svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- After: new store launch / Shopify -->
+                <div class="scene scene--launch">
+                  <div class="neo neo--light">
+                    <div class="neo__top"><span class="neo__logo" style="letter-spacing:.12em">NOVA</span><span style="display:flex;gap:calc(var(--u)*2);color:#424245"><span>Shop</span><span>Treatments</span><span style="font-weight:600;color:#1d1d1f">Cart (2)</span></span></div>
+                    <div class="launch-banner"><div><strong>Now open on Elm Street.</strong><span>Book your first facial online — 20% off launch week.</span></div><b>Book now</b></div>
+                    <div class="shop-grid">
+                      <div class="shop-card"><div class="shop-card__img" style="background:linear-gradient(135deg,#fde68a,#f59e0b)"></div><div class="shop-card__n">Hydra Serum</div><div class="shop-card__p">$38 <b>Add to cart</b></div></div>
+                      <div class="shop-card"><div class="shop-card__img" style="background:linear-gradient(135deg,#c7d2fe,#6366f1)"></div><div class="shop-card__n">Barrier Cream</div><div class="shop-card__p">$32 <b>Add to cart</b></div></div>
+                      <div class="shop-card"><div class="shop-card__img" style="background:linear-gradient(135deg,#fbcfe8,#ec4899)"></div><div class="shop-card__n">Glow Facial</div><div class="shop-card__p">60 min <b>Book</b></div></div>
+                    </div>
+                    <div class="trust"><span><svg><use href="#i-check"/></svg>Secure checkout</span><span><svg><use href="#i-check"/></svg>Local pickup</span><span><svg><use href="#i-check"/></svg>Express pay</span><span><svg><use href="#i-check"/></svg>On Google Maps</span></div>
+                  </div>
+                </div>
+
+                <!-- After: custom booking & loyalty dashboard -->
+                <div class="scene scene--loyalty">
+                  <div class="neo neo--dark">
+                    <div class="neo__top"><span class="neo__logo" style="color:#fff"><i style="background:linear-gradient(135deg,#2997FF,#5E5CE6)"></i>Salon OS</span><span style="color:#a1a1a6">Today · Tue 14</span></div>
+                    <div class="dash">
+                      <div class="dash__panel">
+                        <div class="dash__h"><span>Bookings this week</span><span style="color:#30d158">+18%</span></div>
+                        <div class="dash__big">86 booked · 0 double-booked</div>
+                        <div class="dash__week">
+                          <div class="dash__col">Mon<i class="b1"></i><i></i><i class="b2"></i><i class="b1"></i><i></i><i class="b3"></i></div>
+                          <div class="dash__col">Tue<i class="b1"></i><i class="b1"></i><i class="b2"></i><i></i><i class="b3"></i><i class="b1"></i></div>
+                          <div class="dash__col">Wed<i></i><i class="b2"></i><i class="b1"></i><i class="b1"></i><i></i><i class="b2"></i></div>
+                          <div class="dash__col">Thu<i class="b3"></i><i class="b1"></i><i></i><i class="b2"></i><i class="b1"></i><i class="b1"></i></div>
+                          <div class="dash__col">Fri<i class="b1"></i><i class="b2"></i><i class="b1"></i><i class="b3"></i><i class="b1"></i><i class="b2"></i></div>
+                        </div>
+                      </div>
+                      <div class="dash__panel">
+                        <div class="dash__h"><span>Loyalty members</span><span>1,204</span></div>
+                        <div class="cust"><i>AR</i>Alex Rivera<span>9/10</span></div>
+                        <div class="cust"><i>MK</i>Maria K.<span>6/10</span></div>
+                        <div class="cust"><i>JT</i>James T.<span>Reward!</span></div>
+                        <div class="push">Push sent: "Double stamps Friday" — 412 delivered</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Handle (keyboard-accessible slider) -->
+          <div class="ba__handle">
+            <span class="ba__line"></span>
+            <button class="ba__knob" type="button" id="baKnob" role="slider" aria-label="Before and after comparison position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-controls="ba">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="ba-caption" id="baCaption" aria-live="polite">
+          <p style="margin:0"><strong>Before:</strong> <span data-cap="before">Tiny text, a 4MB PDF menu, a phone number you can't tap, and nothing that works on a phone.</span></p>
+          <p style="margin:0"><strong>After:</strong> <span data-cap="after">One-tap call, live menu, online booking, Google reviews and an Apple Wallet rewards card — built mobile-first.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. PROCESS + FLEXIBLE PACKAGES
+         ============================================================ -->
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <span class="eyebrow">How it works</span>
+          <h2 class="display h-section" id="pricing-title">Three simple steps. <span class="grad">Flexible packages.</span></h2>
+          <p class="lead">You see your new homepage before you spend a cent. Then we build, launch and look after it.</p>
+        </div>
+
+        <ol class="steps" style="list-style:none;padding:0">
+          <div class="steps__track" aria-hidden="true"><span class="steps__line" data-steps-line></span></div>
+          <li class="step" data-reveal>
+            <div class="step__num">01</div>
+            <h3>Free Concept Preview</h3>
+            <p>We design a custom homepage concept for your shop or new store — free, with no obligation.</p>
+          </li>
+          <li class="step" data-reveal data-delay=".1">
+            <div class="step__num">02</div>
+            <h3>Custom Build &amp; Smart Setup</h3>
+            <p>We build your website, store or software, connect booking &amp; loyalty, and configure NFC stands and Wallet passes.</p>
+          </li>
+          <li class="step" data-reveal data-delay=".2">
+            <div class="step__num">03</div>
+            <h3>Launch, SEO &amp; Ongoing Care</h3>
+            <p>We launch, set up Google Business Profile and technical SEO, then keep everything fast, secure and up to date.</p>
+          </li>
+        </ol>
+
+        <div class="plans">
+          <article class="plan" data-reveal>
+            <div>
+              <h3 class="plan__name">Website Refresh</h3>
+              <p class="plan__for">For outdated sites needing a fast, modern responsive upgrade.</p>
+            </div>
+            <div class="plan__price">[PRICE]<small>starting, one-time</small></div>
+            <ul>
+              <li><svg><use href="#i-check"/></svg>Modern, mobile-first responsive redesign</li>
+              <li><svg><use href="#i-check"/></svg>Click-to-call, maps, menu &amp; booking links</li>
+              <li><svg><use href="#i-check"/></svg>On-page SEO &amp; speed optimization</li>
+              <li><svg><use href="#i-check"/></svg>Content migrated from your old site</li>
+              <li><svg><use href="#i-check"/></svg>Free homepage concept preview</li>
+            </ul>
+            <a class="btn btn--ghost btn--lg btn--block" href="#contact" data-prefill-stage="existing" data-prefill-services="website,seo">Start my refresh</a>
+          </article>
+
+          <article class="plan plan--featured" data-reveal data-delay=".1">
+            <span class="plan__badge">Best for New Stores</span>
+            <div>
+              <h3 class="plan__name">New Store Starter Pack</h3>
+              <p class="plan__for">The complete launch bundle for newly opened stores.</p>
+            </div>
+            <div class="plan__price">[PRICE]<small>starting, one-time</small></div>
+            <ul>
+              <li><svg><use href="#i-check"/></svg>Complete website or Shopify store</li>
+              <li><svg><use href="#i-check"/></svg>Booking / loyalty system</li>
+              <li><svg><use href="#i-check"/></svg>Technical SEO + Google Business Profile setup</li>
+              <li><svg><use href="#i-check"/></svg>Launch support &amp; staff walkthrough</li>
+              <li><svg><use href="#i-check"/></svg>Optional NFC stand &amp; Wallet loyalty pass</li>
+            </ul>
+            <a class="btn btn--accent btn--lg btn--block" href="#contact" data-prefill-stage="new" data-prefill-services="website,software,seo">Launch my store</a>
+          </article>
+
+          <article class="plan" data-reveal data-delay=".2">
+            <div>
+              <h3 class="plan__name">Custom Software &amp; Scale</h3>
+              <p class="plan__for">For growing businesses with unique workflows.</p>
+            </div>
+            <div class="plan__price">Custom<small>quote after scoping</small></div>
+            <ul>
+              <li><svg><use href="#i-check"/></svg>Tailored CRM or management dashboard</li>
+              <li><svg><use href="#i-check"/></svg>Customer portals &amp; booking platforms</li>
+              <li><svg><use href="#i-check"/></svg>Custom WordPress plugins or full-stack platforms</li>
+              <li><svg><use href="#i-check"/></svg>Analytics, integrations &amp; automations</li>
+              <li><svg><use href="#i-check"/></svg>Dedicated maintenance &amp; support</li>
+            </ul>
+            <a class="btn btn--ghost btn--lg btn--block" href="#contact" data-prefill-stage="custom" data-prefill-services="software,maintenance">Scope my project</a>
+          </article>
+        </div>
+
+        <!-- Available Add-Ons strip -->
+        <div class="addon-strip" data-reveal>
+          <span class="addon-strip__label">Available add-ons</span>
+          <div class="addon-item"><span class="addon-item__ico"><svg class="icon"><use href="#i-nfc"/></svg></span><div><strong>NFC Counter Stands</strong><span>Tap to review, book, view menu or earn</span></div></div>
+          <div class="addon-item"><span class="addon-item__ico"><svg class="icon"><use href="#i-wallet"/></svg></span><div><strong>Apple Wallet Loyalty Cards</strong><span>Branded passes with push offers</span></div></div>
+          <a class="btn btn--white" href="#contact" data-prefill-services="nfc,wallet">Add to any plan</a>
+        </div>
+        <p class="note">All services and add-ons are available individually or combined depending on your business requirements.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         8. PROJECT INQUIRY FORM
+         ============================================================ -->
+    <section class="section section--light" id="contact" aria-labelledby="contact-title">
+      <div class="container inquiry">
+        <div data-reveal>
+          <span class="eyebrow">Free homepage preview</span>
+          <h2 class="display h-section" id="contact-title">Let's see your store, reimagined.</h2>
+          <p class="lead">Tell us a little about your business. We'll come back with a custom homepage concept and a clear plan — before you commit to anything.</p>
+          <ul class="perks">
+            <li><svg><use href="#i-sparkle"/></svg><span><strong>Free concept preview</strong> of your new homepage.</span></li>
+            <li><svg><use href="#i-chat"/></svg><span><strong>Plain-English plan</strong> covering website, software, SEO and add-ons.</span></li>
+            <li><svg><use href="#i-shield"/></svg><span><strong>No obligation</strong> — mix and match only what you need.</span></li>
+          </ul>
+        </div>
+
+        <div class="form-card" id="formCard" data-reveal data-delay=".1">
+          <form id="inquiry" novalidate>
+            <div class="field" data-field="business">
+              <label class="field__label" for="business">Business / Store Name</label>
+              <input class="field__input" id="business" name="business" type="text" autocomplete="organization" placeholder="e.g. Oak &amp; Ember Coffee" required />
+              <span class="field__error" id="business-err">Please tell us your business or store name.</span>
+            </div>
+
+            <fieldset class="field" data-field="stage">
+              <legend class="field__label" style="margin-bottom:10px">Stage</legend>
+              <div class="choice-group">
+                <label class="choice"><input type="radio" name="stage" value="existing" /><span class="choice__ui"><svg class="choice__check"><use href="#i-check"/></svg>Upgrading an Existing Site</span></label>
+                <label class="choice"><input type="radio" name="stage" value="new" /><span class="choice__ui"><svg class="choice__check"><use href="#i-check"/></svg>Opening a New Store</span></label>
+                <label class="choice"><input type="radio" name="stage" value="custom" /><span class="choice__ui"><svg class="choice__check"><use href="#i-check"/></svg>Custom Software or SEO</span></label>
+              </div>
+              <span class="field__error">Please choose the option that fits best.</span>
+            </fieldset>
+
+            <fieldset class="field" data-field="services">
+              <legend class="field__label" style="margin-bottom:10px">Services &amp; Add-Ons Needed <span class="field__hint">(select any)</span></legend>
+              <div class="choice-group">
+                <label class="choice"><input type="checkbox" name="services" value="website" /><span class="choice__ui"><svg class="choice__check"><use href="#i-check"/></svg>Website / Shopify</span></label>
+                <label class="choice"><input type="checkbox" name="services" value="software" /><span class="choice__ui"><svg class="choice__check"><use href="#i-check"/></svg>Custom Software</span></label>
+                <label class="choice"><input type="checkbox" name="services" value="seo" /><span class="choice__ui"><svg class="choice__check"><use href="#i-check"/></svg>SEO</span></label>
+                <label class="choice"><input type="checkbox" name="services" value="maintenance" /><span class="choice__ui"><svg class="choice__check"><use href="#i-check"/></svg>Maintenance &amp; Support</span></label>
+                <label class="choice"><input type="checkbox" name="services" value="nfc" /><span class="choice__ui"><svg class="choice__check"><use href="#i-check"/></svg>NFC Counter Stand</span></label>
+                <label class="choice"><input type="checkbox" name="services" value="wallet" /><span class="choice__ui"><svg class="choice__check"><use href="#i-check"/></svg>Apple Wallet Loyalty Card</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field" data-field="contact">
+              <label class="field__label" for="contactInfo">Email or Phone</label>
+              <input class="field__input" id="contactInfo" name="contact" type="text" inputmode="email" autocomplete="email" placeholder="you@store.com or (555) 123-4567" required />
+              <span class="field__error">Please enter a valid email address or phone number.</span>
+            </div>
+
+            <button class="btn btn--accent btn--lg btn--block" type="submit" id="submitBtn">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="btn__label">Get My Free Preview</span>
+            </button>
+            <p class="form-foot">No spam, no obligation. We'll reply with next steps.</p>
+          </form>
+
+          <div class="success" role="status" aria-live="polite">
+            <div class="success__ico"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.2 4.2L19 7"/></svg></div>
+            <h3 class="display h-card" id="successTitle">You're on the list.</h3>
+            <p class="lead" style="font-size:1rem">We've received your request and will be in touch with your free homepage preview.</p>
+            <div class="success__summary" id="successSummary"></div>
+            <button class="btn btn--dark" type="button" id="resetForm">Send another request</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==============================================================
+       FOOTER
+       ============================================================== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="brand" href="#top"><span class="brand__mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 17.5L12 4l8 13.5h-4.2L12 11l-3.8 6.5z"/></svg></span>KSDWEB</a>
+        <p style="margin:.5rem 0 0">Websites, custom software &amp; smart in-store tools for local businesses.</p>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#services">Services</a><a href="#starter">Starter Pack</a><a href="#addons">Smart Add-Ons</a><a href="#before-after">Before &amp; After</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="container" style="margin-top:24px;padding-top:24px;border-top:1px solid var(--line);font-size:.8rem">
+      &copy; <span id="year">2026</span> KSDWEB. All rights reserved. Apple Wallet is a trademark of Apple Inc. Google Wallet is a trademark of Google LLC.
+    </div>
+  </footer>
+
+  <!-- ==============================================================
+       SCRIPTS — GSAP + ScrollTrigger + Lenis (pinned versions)
+       ============================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js"></script>
+
+  <script src="js/main.js"></script>
+  <script src="js/i18n.js"></script>
+</body>
+</html>
